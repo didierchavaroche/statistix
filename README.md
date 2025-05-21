@@ -10,7 +10,7 @@ Fournir une interface simple et puissante pour générer des diagrammes et visua
 - Génération automatique de diagrammes climatiques (températures, précipitations, etc.).
 - Outils de filtrage et de sélection des périodes, stations et variables climatiques.
 - Intégration transparente à l'application CustomTools pour une expérience utilisateur unifiée.
-
+- Les Graphiques partent de la carte interactive (sélection d'un point ou d'une station sur la carte)
 
 ## Technologies utilisées
 - Backend : Python (API, traitement des données)
@@ -44,8 +44,6 @@ Fournir une interface simple et puissante pour générer des diagrammes et visua
 - Graphiques en bulles
 - Graphiques combinés (barres + lignes)
 - Graphiques de jauge
-
-Les Graphiques partent de la carte interactive (sélection d'un point ou d'une station sur la carte)
 
 ## Auteur
 Chavaroche Systèmes Informatiques

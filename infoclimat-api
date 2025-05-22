@@ -4,7 +4,7 @@
 
 async function getSationInfos(station = "", startDate = "", endDate = "") {
   // Remplacez 'VOTRE_TOKEN_ICI' par votre vrai token Infoclimat
-  const token = 'VOTRE_TOKEN_ICI';
+  const token = '6GFqSc4LS3KrMIB2so640oQLl6QP0Rdyx7AHnSO0u8LBaEIKY51PA';
 
   const url = `https://www.infoclimat.fr/opendata/?version=2&method=get&format=json&stations[]=${station}&start=${startDate}&end=${endDate}&token=${token}`;
 

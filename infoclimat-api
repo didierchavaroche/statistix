@@ -8,11 +8,9 @@ async function getSationInfos(station = "", startDate = "", endDate = "") {
 
   const url = `https://www.infoclimat.fr/opendata/?version=2&method=get&format=json&stations[]=${station}&start=${startDate}&end=${endDate}&token=${token}`;
 
-  fetch(url, {
+  const reponse = await fetch(url, {
     method: 'GET'
   })
-  .then(response => response.json())
-  .then(data => console.log(data))
-  .catch(error => console.error(error));
+  
+  return response.json();
 }
-

@@ -13,7 +13,6 @@ Fournir une interface simple et puissante pour générer des diagrammes et visua
 - Les Graphiques partent de la carte interactive (sélection d'un point ou d'une station sur la carte)
 
 ## Technologies utilisées
-- Backend : Python (API, traitement des données)
 - Frontend : JavaScript (visualisation, interface utilisateur)
 - Bibliothèques de graphiques : Chart.js, D3.js ou équivalent
 - Base de données : Infoclimat (accès via API ou dump SQL)

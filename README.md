@@ -15,7 +15,7 @@ Fournir une interface simple et puissante pour générer des diagrammes et visua
 ## Technologies utilisées
 - Frontend : JavaScript (visualisation, interface utilisateur)
 - Bibliothèques de graphiques : Chart.js, D3.js ou équivalent
-- Base de données : Infoclimat (accès via API ou dump SQL)
+- Base de données : Infoclimat (accès via API)
 
 ## Cas d'usage
 - Analyse de tendances climatiques sur une période donnée

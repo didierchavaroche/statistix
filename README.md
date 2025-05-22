@@ -29,22 +29,12 @@ Fournir une interface simple et puissante pour générer des diagrammes et visua
 - Navigateur web moderne pour l'interface utilisateur
 
 ## Exemple de diagrammes générés
-- Ombrothermiques
-- Courbes de température moyenne
-- Histogrammes de précipitations
-- Diagrammes de dispersion (température vs précipitation)
-- Diagrammes en camembert pour l'ensoleillement
-- Diagrammes en barres (simples, groupées, empilées)
-- Graphiques en courbes (lignes)
-- Graphiques en aires (simples, empilées)
-- Graphiques en nuage de points (scatter plot)
-- Graphiques en radar (toile d'araignée)
-- Graphiques en anneau (donut)
-- Graphiques en surface
-- Graphiques en bulles
-- Graphiques combinés (barres + lignes)
-- Graphiques de jauge
+- [Diagrammes Ombrothermiques](https://climessences.fr/modele-iks/types-dapproches/diagrammes-ombrothermiques)
+- [Courbes de température moyenne](https://www.data.gouv.fr/fr/reuses/graphiques-historiques-temperatures-et-precipitations/)
+- [Histogrammes de précipitations](https://content.meteoblue.com/fr/clients-prives/website-subscriptions/history/histogram)
+- [Diagrammes de dispersion (température vs précipitation)](https://vksapp.com/fr/dictionnaire/diagramme-de-dispersion)
 
+ 
 ## Auteur
 Chavaroche Systèmes Informatiques
 

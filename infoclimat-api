@@ -1,0 +1,18 @@
+/** 
+ * Fonction d'appel à l'API de infoclimat
+ */
+
+async function getSationInfos(station = "", startDate = "", endDate = "") {
+  // Remplacez 'VOTRE_TOKEN_ICI' par votre vrai token Infoclimat
+  const token = 'VOTRE_TOKEN_ICI';
+
+  const url = `https://www.infoclimat.fr/opendata/?version=2&method=get&format=json&stations[]=${station}&start=${startDate}&end=${endDate}&token=${token}`;
+
+  fetch(url, {
+    method: 'GET'
+  })
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+}
+

@@ -1,0 +1,45 @@
+{
+    "name": "Outils sur Mesure",
+    "short_name": "CustomTools",
+    "description": "CustomTools est une application sur mesure conçue pour aider les utilisateurs à gérer efficacement leurs activités dans l'espace et le temps.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#5D4D93",
+    "theme_color": "#5D4D93",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "images/logo-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/logo-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["productivity", "utilities"],
+    "lang": "fr-FR",
+    "prefer_related_applications": false,
+    "related_applications": [],
+    "shortcuts": [
+        {
+            "name": "Carte Interactive",
+            "url": "/#map",
+            "description": "Accéder à la carte interactive"
+        },
+        {
+            "name": "Gestion du Temps",
+            "url": "/#time",
+            "description": "Accéder à la gestion du temps"
+        },
+        {
+            "name": "Gestion des Formulaires",
+            "url": "/#forms",
+            "description": "Accéder à la gestion des formulaires"
+        }
+    ]
+} 

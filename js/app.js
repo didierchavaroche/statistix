@@ -345,6 +345,24 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHistory();
     renderStats();
     resetTimer();
+
+    // Gestion des onglets Statistiques (diagrammes)
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    if (tabButtons.length && tabContents.length) {
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Désactiver tous les onglets
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.style.display = 'none');
+
+                // Activer l'onglet sélectionné
+                button.classList.add('active');
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(`tab-${tabId}`).style.display = 'block';
+            });
+        });
+    }
 });
 
 // Notification function

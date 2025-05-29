@@ -12,7 +12,7 @@ class InfoclimatAPI {
 
   // Utilise le proxy PHP local
   async getClimaticInfos() {
-    const url = `infoclimat-proxy.php?station=${this.station}&start=${this.start}&end=${this.end}&token=${this.token}`;
+    const url = `/Statistix/statistix/infoclimat-proxy.php?station=${this.station}&start=${this.start}&end=${this.end}&token=${this.token}`;
     try {
       const response = await fetch(url, { method: 'GET' });
       if (!response.ok) {

@@ -3,11 +3,20 @@
  */
 
 class InfoclimatAPI {
-  constructor() {
-    this.station = '07481';
-    this.start = '2025-01-26';
-    this.end = '2025-03-06';
+  constructor(station = '07481', start = '2025-01-26', end = '2025-03-06') {
+    this.station = station;
+    this.start = start;
+    this.end = end;
     this.token = 'qD0fmzbbugXoV78NwHLGuqEIjdYStvJN3lhZYZYPZylWN7dJxA';
+  }
+
+  setStation(station) {
+    this.station = station;
+  }
+
+  setPeriod(start, end) {
+    this.start = start;
+    this.end = end;
   }
 
   // Utilise le proxy PHP local
@@ -73,6 +82,22 @@ class InfoclimatAPI {
       date: new Date(record.dh_utc).toLocaleString(),
       temperature: parseFloat(record.temperature),
       precipitation: parseFloat(record.pluie_1h || 0)
+    }));
+  }
+
+  async getPrecipitationData() {
+    const data = await this.getClimaticInfos();
+    const station = Object.keys(data.hourly)[0];
+    return data.hourly[station].map(record => ({
+      precipitation: parseFloat(record.pluie_1h || 0)
+    }));
+  }
+
+  async getVariableData(variable) {
+    const data = await this.getClimaticInfos();
+    const station = Object.keys(data.hourly)[0];
+    return data.hourly[station].map(record => ({
+      value: parseFloat(record[variable] || 0)
     }));
   }
 }

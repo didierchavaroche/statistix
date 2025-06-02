@@ -1,0 +1,12 @@
+[
+  {"id": "07156", "name": "Paris-Montsouris", "lat": 48.8367, "lng": 2.3372},
+  {"id": "07481", "name": "Lyon-Bron", "lat": 45.7256, "lng": 4.9447},
+  {"id": "07650", "name": "Marseille-Marignane", "lat": 43.4367, "lng": 5.2142},
+  {"id": "07510", "name": "Bordeaux-Mérignac", "lat": 44.8283, "lng": -0.7156},
+  {"id": "07015", "name": "Lille-Lesquin", "lat": 50.5636, "lng": 3.0894},
+  {"id": "07630", "name": "Toulouse-Blagnac", "lat": 43.6293, "lng": 1.3673},
+  {"id": "07222", "name": "Nantes-Bouguenais", "lat": 47.1537, "lng": -1.6107},
+  {"id": "07190", "name": "Strasbourg-Entzheim", "lat": 48.5383, "lng": 7.6281},
+  {"id": "07690", "name": "Nice-Côte d'Azur", "lat": 43.6584, "lng": 7.2159},
+  {"id": "07110", "name": "Brest-Guipavas", "lat": 48.4479, "lng": -4.4185}
+] 

@@ -363,6 +363,34 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    const startInput = document.getElementById('start-date');
+    const endInput = document.getElementById('end-date');
+    const updateBtn = document.getElementById('update-period');
+    if (startInput && endInput && updateBtn) {
+        updateBtn.addEventListener('click', () => {
+            const start = startInput.value;
+            const end = endInput.value;
+            if (window.ombrothermicDiagram) window.ombrothermicDiagram.updatePeriod(start, end);
+            if (window.temperatureHistogram) window.temperatureHistogram.updatePeriod(start, end);
+            if (window.scatterPlot) window.scatterPlot.updatePeriod(start, end);
+            if (window.temperatureCurve) window.temperatureCurve.updatePeriod(start, end);
+        });
+    }
+
+    const variableSelect = document.getElementById('variable-select');
+    const updateVarBtn = document.getElementById('update-variable');
+    const scatterYSelect = document.getElementById('scatter-y-select');
+    if (variableSelect && updateVarBtn) {
+        updateVarBtn.addEventListener('click', () => {
+            const variable = variableSelect.value;
+            const scatterY = scatterYSelect ? scatterYSelect.value : 'humidite';
+            if (window.ombrothermicDiagram) window.ombrothermicDiagram.updateVariable(variable);
+            if (window.temperatureHistogram) window.temperatureHistogram.updateVariable(variable);
+            if (window.scatterPlot) window.scatterPlot.updateVariable(scatterY);
+            if (window.temperatureCurve) window.temperatureCurve.updateVariable(variable);
+        });
+    }
 });
 
 // Notification function

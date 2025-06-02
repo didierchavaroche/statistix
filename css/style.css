@@ -392,4 +392,52 @@ select, input {
     border: none;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.10);
+}
+
+.period-selector label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.period-selector input[type="date"] {
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.period-selector button {
+    background: var(--accent-color);
+    color: #222;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.period-selector button:hover {
+    background: var(--secondary-color);
+    color: #fff;
+}
+
+.variable-selector label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.variable-selector select {
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.variable-selector button {
+    background: var(--accent-color);
+    color: #222;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.variable-selector button:hover {
+    background: var(--secondary-color);
+    color: #fff;
 } 

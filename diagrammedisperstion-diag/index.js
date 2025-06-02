@@ -5,20 +5,45 @@
 
 import { InfoclimatAPI } from '../infoclimat-api/index.js';
 
+let selectedScatterY = 'humidite'; // Valeur par défaut
+
 class ScatterPlot {
-    constructor() {
+    constructor(station = '07481', variableY = 'humidite') {
         this.chart = null;
-        this.api = new InfoclimatAPI();
+        this.api = new InfoclimatAPI(station);
+        this.variableY = variableY;
         this.init();
     }
 
     async init() {
         try {
-            const data = await this.api.getHumidityTemperatureData();
-            this.createScatterPlot(data);
+            // X = température, Y = variableY
+            const data = await this.api.getClimaticInfos();
+            const station = Object.keys(data.hourly)[0];
+            const points = data.hourly[station].map(record => ({
+                x: parseFloat(record.temperature),
+                y: parseFloat(record[this.variableY] || 0)
+            }));
+            this.createScatterPlot(points);
         } catch (error) {
             console.error('Erreur lors de l\'initialisation du diagramme de dispersion:', error);
         }
+    }
+
+    updateStation(newStation) {
+        this.api.setStation(newStation);
+        this.init();
+    }
+
+    updatePeriod(start, end) {
+        this.api.setPeriod(start, end);
+        this.init();
+    }
+
+    updateVariable(variableY) {
+        this.variableY = variableY;
+        selectedScatterY = variableY;
+        this.init();
     }
 
     createScatterPlot(data) {
@@ -71,5 +96,4 @@ class ScatterPlot {
     }
 }
 
-// Initialisation du diagramme de dispersion
-new ScatterPlot();
+window.scatterPlot = new ScatterPlot();

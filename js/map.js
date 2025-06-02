@@ -71,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function createMap(container) {
         // Create map
         map = L.map(container, {
-            center: [48.8566, 2.3522], // Default to Paris
-            zoom: 13
+            center: [46.603354, 1.888334], // Centre de la France
+            zoom: 6 // Zoom out pour voir toute la France
         });
         
         // Add OpenStreetMap tile layer
@@ -85,6 +85,25 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Get user location
         getUserLocation();
+
+        // Charger et afficher les vraies stations météo
+        fetch('stations.json')
+          .then(res => res.json())
+          .then(stations => {
+            const stationMarkers = [];
+            stations.forEach(station => {
+              const marker = L.marker([station.lat, station.lng]).addTo(map);
+              marker.bindPopup(`<b>${station.name}</b><br>Code: ${station.id}`);
+              marker.on('click', () => {
+                onStationSelected(station.id);
+              });
+              stationMarkers.push([station.lat, station.lng]);
+            });
+            // Centre et zoom sur toutes les stations
+            if (stationMarkers.length) {
+              map.fitBounds(stationMarkers, {padding: [30, 30]});
+            }
+          });
     }
     
     // Get user location
@@ -190,6 +209,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Add marker events
         marker.on('click', () => {
             marker.openPopup();
+            // Synchronise les diagrammes avec l'ID du marker
+            onStationSelected(markerData.id);
         });
         
         marker.on('contextmenu', (e) => {
@@ -250,6 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Add marker events
             marker.on('click', () => {
                 marker.openPopup();
+                // Synchronise les diagrammes avec l'ID du marker
+                onStationSelected(data.id);
             });
             
             marker.on('contextmenu', (e) => {
@@ -281,5 +304,13 @@ document.addEventListener('DOMContentLoaded', () => {
             link.onerror = reject;
             document.head.appendChild(link);
         });
+    }
+    
+    // Fonction pour synchroniser les diagrammes
+    function onStationSelected(stationId) {
+        if (window.ombrothermicDiagram) window.ombrothermicDiagram.updateStation(stationId);
+        if (window.temperatureHistogram) window.temperatureHistogram.updateStation(stationId);
+        if (window.scatterPlot) window.scatterPlot.updateStation(stationId);
+        if (window.temperatureCurve) window.temperatureCurve.updateStation(stationId);
     }
 }); 

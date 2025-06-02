@@ -8,19 +8,44 @@
 import { InfoclimatAPI } from '../infoclimat-api/index.js';
 
 class OmbrothermicDiagram {
-    constructor() {
+    constructor(station = '07481', variable = 'temperature') {
         this.chart = null;
-        this.api = new InfoclimatAPI();
+        this.api = new InfoclimatAPI(station);
+        this.variable = variable;
         this.init();
     }
 
     async init() {
         try {
-            const data = await this.api.getMonthlyData();
+            let data;
+            if (this.variable === 'temperature' || this.variable === 'precipitation') {
+                data = await this.api.getMonthlyData();
+            } else if (this.variable === 'humidite') {
+                data = await this.api.getVariableData('humidite');
+            }
             this.createChart(data);
         } catch (error) {
             console.error('Erreur lors de l\'initialisation du diagramme:', error);
         }
+    }
+
+    updateStation(newStation) {
+        this.api.setStation(newStation);
+        this.init();
+    }
+
+    updatePeriod(start, end) {
+        this.api.setPeriod(start, end);
+        this.init();
+    }
+
+    updateVariable(variable) {
+        if (variable !== 'temperature' && variable !== 'precipitation') {
+            alert('Le diagramme ombrothermique affiche toujours Température et Précipitations.');
+            return;
+        }
+        this.variable = variable;
+        this.init();
     }
 
     createChart(data) {
@@ -65,4 +90,4 @@ class OmbrothermicDiagram {
 }
 
 // Initialisation du diagramme
-new OmbrothermicDiagram();
+window.ombrothermicDiagram = new OmbrothermicDiagram();

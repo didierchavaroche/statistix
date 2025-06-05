@@ -107,45 +107,52 @@
         </section>
 
         <section id="stats">
-            <h2>Statistiques</h2>
-            <div class="period-selector" style="margin-bottom: 16px; display: flex; gap: 16px; align-items: center;">
-                <label for="start-date">Début :</label>
-                <input type="date" id="start-date" value="2024-01-01">
-                <label for="end-date">Fin :</label>
-                <input type="date" id="end-date" value="2024-03-01">
-                <button id="update-period">Mettre à jour</button>
-            </div>
-            <div class="variable-selector" style="margin-bottom: 16px; display: flex; gap: 16px; align-items: center;">
-                <label for="variable-select">Variable :</label>
-                <select id="variable-select">
-                    <option value="temperature">Température</option>
-                    <option value="humidite">Humidité</option>
-                    <option value="precipitation">Précipitations</option>
-                </select>
-                <label for="scatter-y-select">Y (dispersion) :</label>
-                <select id="scatter-y-select">
-                    <option value="humidite">Humidité</option>
-                    <option value="precipitation">Précipitations</option>
-                </select>
-                <button id="update-variable">Mettre à jour</button>
-            </div>
-            <div class="stats-tabs">
-                <button class="tab-btn active" data-tab="ombro">Diagramme Ombrothermique</button>
-                <button class="tab-btn" data-tab="hist">Histogramme des Températures</button>
-                <button class="tab-btn" data-tab="disp">Diagramme de Dispersion</button>
-                <button class="tab-btn" data-tab="courbes">Courbes Température/Précipitations</button>
-            </div>
-            <div class="tab-content" id="tab-ombro" style="display:block;">
-                <iframe src="/Statistix/statistix/ombrothemique-diag/index.html" frameborder="0"></iframe>
-            </div>
-            <div class="tab-content" id="tab-hist" style="display:none;">
-                <iframe src="/Statistix/statistix/histogramme-diag/index.html" frameborder="0"></iframe>
-            </div>
-            <div class="tab-content" id="tab-disp" style="display:none;">
-                <iframe src="/Statistix/statistix/diagrammedisperstion-diag/index.html" frameborder="0"></iframe>
-            </div>
-            <div class="tab-content" id="tab-courbes" style="display:none;">
-                <iframe src="/Statistix/statistix/courbes-diag/index.html" frameborder="0"></iframe>
+            <div class="stats-wrapper">
+                <h2>Statistiques</h2>
+                <div class="period-selector">
+                    <label for="start-date">Début :</label>
+                    <input type="date" id="start-date" value="2024-01-01">
+                    <label for="end-date">Fin :</label>
+                    <input type="date" id="end-date" value="2024-03-01">
+                    <button id="update-period">Mettre à jour</button>
+                </div>
+                <div class="variable-selector">
+                    <label for="variable-select">Variable :</label>
+                    <select id="variable-select">
+                        <option value="temperature">Température</option>
+                        <option value="humidite">Humidité</option>
+                        <option value="precipitation">Précipitations</option>
+                    </select>
+                    <label for="scatter-y-select">Y (dispersion) :</label>
+                    <select id="scatter-y-select">
+                        <option value="humidite">Humidité</option>
+                        <option value="precipitation">Précipitations</option>
+                    </select>
+                    <button id="update-variable">Mettre à jour</button>
+                </div>
+                <hr class="stats-separator">
+                <div class="stats-tabs">
+                    <button class="tab-btn active" data-tab="ombro">Diagramme Ombrothermique</button>
+                    <button class="tab-btn" data-tab="hist">Histogramme des Températures</button>
+                    <button class="tab-btn" data-tab="disp">Diagramme de Dispersion</button>
+                    <button class="tab-btn" data-tab="courbes">Courbes Température/Précipitations</button>
+                </div>
+                <div class="tab-content stats-card" id="tab-ombro" style="display:block;">
+                    <h3>Diagramme Ombrothermique</h3>
+                    <iframe src="/Statistix/statistix/ombrothemique-diag/index.html" frameborder="0"></iframe>
+                </div>
+                <div class="tab-content stats-card" id="tab-hist" style="display:none;">
+                    <h3>Histogramme des Températures</h3>
+                    <iframe src="/Statistix/statistix/histogramme-diag/index.html" frameborder="0"></iframe>
+                </div>
+                <div class="tab-content stats-card" id="tab-disp" style="display:none;">
+                    <h3>Diagramme de Dispersion</h3>
+                    <iframe src="/Statistix/statistix/diagrammedisperstion-diag/index.html" frameborder="0"></iframe>
+                </div>
+                <div class="tab-content stats-card" id="tab-courbes" style="display:none;">
+                    <h3>Courbes Température/Précipitations</h3>
+                    <iframe src="/Statistix/statistix/courbes-diag/index.html" frameborder="0"></iframe>
+                </div>
             </div>
         </section>
 
